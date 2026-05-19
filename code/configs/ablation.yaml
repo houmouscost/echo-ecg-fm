@@ -1,0 +1,8 @@
+ablation: "all"
+pretrained: "results/pretrain/checkpoint_final.pt"
+data_path: "data"
+output_dir: "results/ablation"
+task: "lvef"
+batch_size: 32
+num_epochs: 20
+seed: 42

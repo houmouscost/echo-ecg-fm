@@ -1,0 +1,38 @@
+# Data
+data/
+*.dcm
+*.avi
+*.dat
+*.hea
+
+# Results (large)
+results/**/*.pt
+results/**/*.pth
+results/**/*.bin
+results/**/*.csv
+!results/**/*.json
+!results/**/*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+venv/
+.venv/

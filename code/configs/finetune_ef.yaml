@@ -1,0 +1,12 @@
+task: "lvef"
+modality: "multimodal"
+batch_size: 32
+learning_rate: 0.00005
+num_epochs: 20
+weight_decay: 0.01
+warmup_ratio: 0.1
+data_path: "data"
+pretrained: "results/pretrain/checkpoint_final.pt"
+output_dir: "results/finetune/lvef"
+fp16: true
+seed: 42

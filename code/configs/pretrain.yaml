@@ -1,0 +1,58 @@
+ecg:
+  num_leads: 12
+  sampling_rate: 500
+  duration_seconds: 5.0
+  segment_length: 2500
+  cnn_channels: 256
+  cnn_blocks: 4
+  hidden_size: 768
+  num_layers: 12
+  num_heads: 12
+  ff_dim: 3072
+  dropout: 0.1
+  mask_prob: 0.065
+  mask_length: 10
+
+echo:
+  image_size: 112
+  num_frames: 16
+  patch_size: [2, 16, 16]
+  hidden_size: 768
+  num_layers: 12
+  num_heads: 12
+  ff_dim: 3072
+  dropout: 0.0
+  mask_ratio: 0.85
+  decoder_hidden_size: 512
+  decoder_num_layers: 4
+  decoder_num_heads: 8
+
+text:
+  model_name: "emilyalsentzer/Bio_ClinicalBERT"
+  max_length: 128
+  hidden_size: 768
+  projection_dim: 512
+
+fusion:
+  projection_dim: 512
+  temperature_init: 0.07
+  cross_attn_layers: 2
+  cross_attn_heads: 8
+  cross_attn_dropout: 0.1
+
+pretrain:
+  batch_size: 64
+  learning_rate: 0.00015
+  weight_decay: 0.05
+  warmup_steps: 2000
+  max_steps: 100000
+  contrastive_weight: 1.0
+  mae_weight: 0.5
+  data_path: "data/mimic"
+  num_workers: 8
+  log_every: 100
+  save_every: 5000
+  eval_every: 2000
+  output_dir: "results/pretrain"
+  fp16: true
+  seed: 42
